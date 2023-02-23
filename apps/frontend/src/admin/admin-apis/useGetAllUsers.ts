@@ -9,16 +9,14 @@ const apiCall = async (
     getAccessTokenSilently: (
         options?: GetTokenSilentlyOptions | undefined
     ) => Promise<string>
-): Promise<PersonDto> => {
+): Promise<PersonDto[]> => {
     const apiClient = await getAuthenticatedApiInstance(
         PersonsApi,
         apiBase,
         getAccessTokenSilently
     );
 
-    return await apiClient.getAll({
-        uuid: personUuid,
-    });
+    return await apiClient.personControllerFindAll();
 };
 
 export default function useGetAllUsers() {
