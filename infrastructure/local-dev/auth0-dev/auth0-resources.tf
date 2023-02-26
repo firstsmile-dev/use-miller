@@ -1,5 +1,5 @@
 resource "auth0_tenant" "dev_tenant" {
-  friendly_name     = "Miller App (Development)"
+  friendly_name     = "use-miller app (Development)"
   default_directory = "Username-Password-Authentication"
 }
 
