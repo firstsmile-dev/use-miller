@@ -1,16 +1,32 @@
 import clsx from "clsx";
+import { useEffect, useState } from "react";
 import { colorVariants } from "../themeColors.js";
+import { LeftMenuItem } from "./LeftMenuItem.js";
 
 export type MenuItem = {
     name: string;
     path: string;
-    isCurrent: boolean;
 };
 export type MenuSection = {
     name: string;
     items: MenuItem[];
 };
-export function LeftMenu({ menuSections }: { menuSections: MenuSection[] }) {
+export function LeftMenu({
+    menuSections,
+    currentPath,
+}: {
+    menuSections: MenuSection[];
+    currentPath?: string;
+}) {
+    const [currentPathMatcher, setCurrentPathMatcher] = useState(
+        currentPath || ""
+    );
+    useEffect(() => {
+        if (currentPathMatcher === "") {
+            setCurrentPathMatcher(window?.location?.pathname);
+        }
+    }, []);
+
     return (
         <div className="flex">
             <div className="flex flex-col flex-grow ml-4 pt-[1em]">
@@ -22,48 +38,19 @@ export function LeftMenu({ menuSections }: { menuSections: MenuSection[] }) {
                 >
                     Docs
                 </h1>
-                {menuSections.map((section) => (
+                {menuSections?.map((section) => (
                     <div key={section.name}>
                         <h3 className="mb-2 font-bold text-white uppercase">
                             {section.name}
                         </h3>
                         <ul className="mr-4">
-                            {section.items.map((item) => {
-                                if (item.isCurrent) {
-                                    return (
-                                        <li
-                                            key={item.path}
-                                            className={clsx(
-                                                "px-2 py-1 mb-2 ml-1 text-sm rounded-md whitespace-nowrap",
-                                                colorVariants["green"]
-                                                    .backgroundShade
-                                            )}
-                                        >
-                                            <p
-                                                className={clsx(
-                                                    colorVariants["green"]
-                                                        .foreground
-                                                )}
-                                            >
-                                                {item.name}
-                                            </p>
-                                        </li>
-                                    );
-                                }
-                                return (
-                                    <li
-                                        key={item.path}
-                                        className="px-2 mb-2 ml-1 text-sm text-white whitespace-nowrap"
-                                    >
-                                        <a
-                                            href={item.path}
-                                            className="cursor-pointer"
-                                        >
-                                            {item.name}
-                                        </a>
-                                    </li>
-                                );
-                            })}
+                            {section.items.map((item) => (
+                                <LeftMenuItem
+                                    key={item.path}
+                                    item={item}
+                                    isCurrent={item.path === currentPathMatcher}
+                                />
+                            ))}
                         </ul>
                     </div>
                 ))}
