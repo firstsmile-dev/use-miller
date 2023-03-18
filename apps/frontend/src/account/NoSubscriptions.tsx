@@ -33,7 +33,7 @@ export default function NoSubscriptions({
                 You have no subscriptions.
             </h3>
             <p className="mt-6 text-sm text-gray-200">
-                Get started with Miller by subscribing.
+                Get started by subscribing.
             </p>
             <div className="mt-6">
                 <StyledButton onClick={onClick}>

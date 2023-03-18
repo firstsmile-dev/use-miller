@@ -1,12 +1,18 @@
-import Layout from "../../components/Layout.js";
 import { FullDoc, getSinglePost } from "../../docs/docParser.js";
-import { Container } from "../../components/Container.js";
-import { createMenu } from "../../docs/leftMenu.js";
+import { createMenu } from "../../docs/leftMenuGeneration.js";
 import { DocArticle } from "../../docs/components/DocArticle.jsx";
-import { LeftMenu, MenuSection } from "../../docs/components/LeftMenu.jsx";
+import { MenuSection } from "../../components/LeftMenu.jsx";
+import { LeftMenuWrappedContent } from "../../components/LeftMenuWrappedContent.jsx";
 
-export async function getStaticProps() {
-    const article = await getSinglePost("/");
+export async function getStaticProps({
+    params,
+}: {
+    params: { section?: string };
+}) {
+    const article = await getSinglePost({
+        slug: "",
+        sectionSlug: "",
+    });
     const menuSections = await createMenu();
     return {
         props: {
@@ -24,13 +30,12 @@ export default function Home({
     article: FullDoc;
 }) {
     return (
-        <Layout>
-            <Container className="w-full min-w-full mx-auto bg-neutral-900 mb-16">
-                <div className="flex items-stretch">
-                    <LeftMenu menuSections={menuSections} />
-                    <DocArticle article={article} />
-                </div>
-            </Container>
-        </Layout>
+        <LeftMenuWrappedContent
+            menuSections={menuSections}
+            menuHeaderTitle={"Docs"}
+            menuHeaderHref={"/docs"}
+        >
+            <DocArticle article={article} />
+        </LeftMenuWrappedContent>
     );
 }
