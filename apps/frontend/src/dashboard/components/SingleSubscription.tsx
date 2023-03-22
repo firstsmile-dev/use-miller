@@ -20,15 +20,11 @@ export const SingleSubscription = ({
                     {subscriptionRecord.productDisplayName}
                 </h3>
                 <div className="flex justify-between w-3/4">
-                    {subscriptionRecord.paymentSystemMode ===
-                        "subscription" && (
-                        <div className="">
-                            <p className="mb-1 font-bold text-white">
-                                Valid Until
-                            </p>
-                            <p className=" text-white">{expiryDate}</p>
-                        </div>
-                    )}
+                    <div className="">
+                        <p className="mb-1 font-bold text-white">Valid Until</p>
+                        <p className="text-white">{expiryDate}</p>
+                    </div>
+
                     <div className="">
                         <p className="mb-1 font-bold text-white">Started</p>
                         <p className="text-white">{createdDate}</p>
@@ -38,7 +34,7 @@ export const SingleSubscription = ({
                     <p className="mb-1 font-bold text-white">
                         Last Transaction Id
                     </p>
-                    <p className="text-white">
+                    <p className="text-white break-all">
                         {subscriptionRecord.paymentSystemTransactionId}
                     </p>
                 </div>
