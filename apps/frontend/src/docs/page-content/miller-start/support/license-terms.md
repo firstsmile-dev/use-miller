@@ -1,8 +1,17 @@
 ---
 title: "License Terms"
 date: "2020-01-01"
-order: 1
+order: 10
 ---
+
+## Summary
+
+(Please read full EULA)
+
+1. You can use this code to build a website or web application for yourself or your organisation and charge for it.
+1. You can't use this code to sell a product that sells the codebase itself.
+1. This code is not peer reviewed and is not guaranteed to be secure. It has not been penetration tested or analysed in any way.
+1. Coding experience is required to use this product. It is designed for developers who are familiar with the technologies used.
 
 ## EULA (End User License Agreement)
 
@@ -42,11 +51,13 @@ The license grants permission up to 5 Employees and Contractors of the Licensee 
 -   You are not allowed to create a product that sells the codebase itself
 -   Creating any End Product that is not the sole property of either your company or a client of your company. For example your employees/contractors can not use your company Miller Start license to build their own websites or side projects.
 
-## Team License Definitions
+## License Definitions
 
-Licensee is the business entity who has purchased a Team License.
+Licensee is the business entity who has purchased a License.
 
 Download files are the files that are downloaded from the Miller Start repository.
+
+Service is the website, documentation, application, and other services provided by Darragh ORiordan.
 
 End Product is any artifact produced that incorporates the download files.
 
@@ -60,7 +71,15 @@ Client is an individual or entity receiving custom professional services directl
 
 ## Liability
 
-Darragh ORiordan's liability to you for costs, damages, or other losses arising from your use of the download files — including third-party claims against you — is limited to a refund of your license fee. Darragh ORiordan may not be held liable for any consequential damages related to your use of the download files.
+Darragh ORiordan's liability to you for costs, damages, or other losses arising from your use of the download files — including third-party claims against you — is limited to a refund of your license fee. Darragh ORiordan may not be held liable for any consequential damages related to your use of the download files. Including but not limited to Loss of profit, Loss of use of any plant or facility, Loss of opportunity, Loss of goodwill, Special or punitive damages.
+
+## Support and modifications
+
+Darragh ORiordan does not provide technical support for modified source code. The source code is provided as is. In the event that you develop any troubleshooting-related modifications of the download files, Darragh ORiordan will not be responsible for troubleshooting these issues.
+
+You are granted the right to use such modifications as set forth in this agreement. You acknowledge that the download files contain valuable and proprietary trade secrets of Darragh ORiordan. All individuals employed by or belonging to your entity agree to expend every effort to insure its confidentiality.
+
+You agree to assume full responsibility for such employees’ or contractors’ use, or misuse, of such disclosed source code as if it was your use. These obligations shall not apply to any information generally available to the public, independently developed or obtained without reliance on Darragh ORiordan information, or approved in writing for release by Darragh ORiordan without restriction.
 
 ## No Responsibility Disclaimer
 
@@ -70,9 +89,13 @@ In no event shall Darragh ORiordan or its suppliers be liable for any special, i
 
 ## "Use at Your Own Risk" Disclaimer
 
-All information in the Service is provided "as is", with no guarantee of completeness, accuracy, timeliness or of the results obtained from the use of this information, and without warranty of any kind, express or implied, including, but not limited to warranties of performance, merchantability and fitness for a particular purpose.
+All information in the Service is provided "as is", with no guarantee of completeness, accuracy, timeliness or of the results obtained from the use of this information, and without warranty of any kind, express or implied, including, but not limited to warranties of security, performance, merchantability and fitness for a particular purpose.
 
 Darragh ORiordan will not be liable to You or anyone else for any decision made or action taken in reliance on the information given by the Service or for any consequential, special or similar damages, even if advised of the possibility of such damages.
+
+## Termination
+
+Darragh ORiordan reserves the right to discontinue at any time any product, shall it be offered individually or as a part of a product suite. However, Darragh ORiordan is obligated to provide the proper level of support for all discontinued products for a period of 1 (one) month after the date of discontinuance.
 
 ## Questions?
 
