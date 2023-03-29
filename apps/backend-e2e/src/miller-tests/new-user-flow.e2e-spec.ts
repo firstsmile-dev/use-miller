@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {
-    ApplicationSupportApi,
     Organisation,
     OrganisationMembershipsApi,
     OrganisationsApi,
@@ -10,8 +9,8 @@ import {
     OrganisationSubscriptionsControllerAddSubscriptionRequest,
     UsersApi,
 } from "@use-miller/shared-api-client";
-import { ApiClientFactory } from "./commonDataModels/ApiClientFactory";
-import { TestUserAccounts } from "./commonDataModels/AuthenticationTokenManager";
+import { ApiClientFactory } from "../commonDataModels/ApiClientFactory";
+import { TestUserAccounts } from "../commonDataModels/AuthenticationTokenManager";
 
 // This follows a user through the first steps when they hit
 // the api for the first time.
@@ -31,6 +30,7 @@ describe("When getting a user the first time", () => {
             OrganisationSubscriptionsApi,
             TestUserAccounts.SUPER_USER
         );
+
     it("the user is initialised", async () => {
         const foundUser = await userApi.userControllerFindOne({
             uuid: "me",
@@ -95,6 +95,7 @@ describe("When getting a user the first time", () => {
                 ),
                 paymentSystemName: "stripe",
                 paymentSystemMode: "payment",
+                internalSku: "miller-start",
                 paymentSystemCustomerId: "cus_123",
                 // millerPaymentReferenceUuid: "123", no payment reference when creating manually
                 paymentSystemProductId: "prod_123",
@@ -111,7 +112,7 @@ describe("When getting a user the first time", () => {
         expect(sub[0].uuid).toBeDefined();
     });
 
-    it("as a super user we can tidy up", async () => {
+    it("as a super user we can remove any subscription", async () => {
         const subscriptions =
             await subscriptionsApi.organisationSubscriptionsControllerFindAll({
                 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -136,14 +137,5 @@ describe("When getting a user the first time", () => {
         for (const r of results) {
             expect(r.result).toBe(true);
         }
-    });
-
-    afterAll(async () => {
-        const applicationSupportApi =
-            ApiClientFactory.getAuthenticatedApiInstance(
-                ApplicationSupportApi,
-                TestUserAccounts.SUPER_USER
-            );
-        await applicationSupportApi.superPowersControllerResetDatabase();
     });
 });
